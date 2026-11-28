@@ -355,7 +355,7 @@
         <div>
           <h1 style="margin-bottom: 2px;">AB Looper: Video Practice</h1>
           <div class="app-meta">
-            Effective Date: <strong>November 18, 2026</strong>
+            Effective Date: <strong>November 28, 2026</strong>
           </div>
         </div>
       </div>
@@ -392,7 +392,7 @@
       </p>
       <ul>
         <li><strong>A–B Loop Presets:</strong> Custom timestamps (Pin A and Pin B), loop durations, playback speed settings, rep counts, and custom names you choose to save for future drill recall.</li>
-        <li><strong>Practice &amp; Looper Settings:</strong> Your configured count-in duration (Off, 3s, 5s), metronome sound style (Digital Beep, Woodblock, Click), haptic pulse toggle, rest pause between loops (0s–5s), auto-speed drill stepping, and Bluetooth audio latency sync offset.</li>
+        <li><strong>Practice &amp; Looper Settings:</strong> Your configured last playback speed, count-in duration (Off, 3s, 5s), metronome sound style (Digital, Woodblock, Click), rest pause between loops (0s–5s), auto-speed drill stepping, and Bluetooth audio latency sync offset.</li>
         <li><strong>Video Inspection Preferences:</strong> Screen wake lock preference, default horizontal mirror flip mode, micro-scrub resolution (0.1s, 0.05s, 0.033s), alignment grid style (Rule of Thirds, Crosshairs, Grid + Horizon) and grid opacity.</li>
         <li><strong>Gesture &amp; Hardware Preferences:</strong> Hardware volume button stepping mode and double-tap canvas behavior.</li>
         <li><strong>Recently Loaded Media Path:</strong> The local file URI/path of the last active file if you have enabled the "Auto-Restore Last Media" feature.</li>
@@ -415,12 +415,12 @@
             <tr>
               <td><code>READ_MEDIA_VIDEO</code><br><small style="color: var(--text-muted);">(Android 13+ / API 33+)</small></td>
               <td>Enables you to browse and select local video files from your device to load into the player.</td>
-              <td>Accessed strictly on-demand when you tap "Choose Video". The video is decoded locally by Android hardware decoders and never uploaded or shared.</td>
+              <td>Accessed strictly on-demand when you tap to select media. The video is decoded locally by Android hardware decoders and never uploaded or shared.</td>
             </tr>
             <tr>
               <td><code>READ_MEDIA_AUDIO</code><br><small style="color: var(--text-muted);">(Android 13+ / API 33+)</small></td>
               <td>Enables you to browse and select local audio tracks and instrumentals to loop for music or rhythm drills.</td>
-              <td>Accessed strictly on-demand when you tap "Choose Audio". The audio file remains entirely local to your device.</td>
+              <td>Accessed strictly on-demand when you tap to select media. The audio file remains entirely local to your device.</td>
             </tr>
             <tr>
               <td><code>READ_EXTERNAL_STORAGE</code><br><small style="color: var(--text-muted);">(Android 12 and below, maxSdkVersion=32)</small></td>
@@ -429,7 +429,7 @@
             </tr>
             <tr>
               <td><code>VIBRATE</code></td>
-              <td>Provides tactile haptic pulses synchronized with metronome countdown beeps so you feel the tempo count-in before loop repetition.</td>
+              <td>Provides subtle tactile micro-scrubbing feedback when dragging or nudging timeline pins and speed controls.</td>
               <td>Controlled strictly in real-time by the local haptic actuator. No sensory or device data is recorded.</td>
             </tr>
             <tr>
