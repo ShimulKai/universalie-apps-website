@@ -413,19 +413,9 @@
           </thead>
           <tbody>
             <tr>
-              <td><code>READ_MEDIA_VIDEO</code><br><small style="color: var(--text-muted);">(Android 13+ / API 33+)</small></td>
-              <td>Enables you to browse and select local video files from your device to load into the player.</td>
-              <td>Accessed strictly on-demand when you tap to select media. The video is decoded locally by Android hardware decoders and never uploaded or shared.</td>
-            </tr>
-            <tr>
-              <td><code>READ_MEDIA_AUDIO</code><br><small style="color: var(--text-muted);">(Android 13+ / API 33+)</small></td>
-              <td>Enables you to browse and select local audio tracks and instrumentals to loop for music or rhythm drills.</td>
-              <td>Accessed strictly on-demand when you tap to select media. The audio file remains entirely local to your device.</td>
-            </tr>
-            <tr>
-              <td><code>READ_EXTERNAL_STORAGE</code><br><small style="color: var(--text-muted);">(Android 12 and below, maxSdkVersion=32)</small></td>
-              <td>Enables older Android devices to browse and load user-selected media files for drill practice.</td>
-              <td>Used solely to read the specific video or audio file you select. We do not index or scan your broader files.</td>
+              <td><strong>System File Picker</strong><br><small style="color: var(--text-muted);">(No storage permissions required)</small></td>
+              <td>Enables you to browse and select local video or audio files from your device using Android's built-in picker.</td>
+              <td>Accessed strictly on-demand when you tap to select media. No broad storage or media library permissions are requested, and files remain 100% local.</td>
             </tr>
             <tr>
               <td><code>VIBRATE</code></td>
