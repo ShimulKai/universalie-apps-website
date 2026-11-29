@@ -18,6 +18,7 @@
       --primary: #2d5a49;
       --primary-hover: #224538;
       --primary-bg: #edf4f0;
+      --btn-text: #ffffff;
       --link: #1d6a4c;
       --tag-bg: #edf4f0;
       --tag-text: #2d5a49;
@@ -36,6 +37,7 @@
         --primary: #78a895;
         --primary-hover: #92bda9;
         --primary-bg: #1c2b24;
+        --btn-text: #0f1a15;
         --link: #8bc2ab;
         --tag-bg: #22332a;
         --tag-text: #a8d5c2;
@@ -66,7 +68,7 @@
     }
 
     .container {
-      max-width: 800px;
+      max-width: 960px;
       width: 100%;
       margin: 0 auto;
       min-width: 0;
@@ -166,9 +168,15 @@
 
     /* App Grid & Cards */
     .app-grid {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 20px;
+    }
+
+    @media (min-width: 760px) {
+      .app-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .app-card {
@@ -268,7 +276,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-top: 4px;
+      margin-top: auto;
       padding-top: 16px;
       border-top: 1px solid var(--border);
       flex-wrap: wrap;
@@ -289,7 +297,7 @@
 
     .btn-primary {
       background-color: var(--primary);
-      color: #ffffff !important;
+      color: var(--btn-text) !important;
       border: 1px solid transparent;
     }
 
@@ -368,6 +376,36 @@
       font-size: 0.85rem;
       text-align: center;
     }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 24px 14px 48px;
+      }
+
+      header {
+        padding-bottom: 22px;
+        margin-bottom: 26px;
+      }
+
+      .app-card {
+        padding: 18px;
+        gap: 13px;
+      }
+
+      .app-header-area {
+        gap: 14px;
+      }
+
+      .app-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 13px;
+      }
+
+      .app-title {
+        font-size: 1.15rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -404,9 +442,6 @@
     </header>
 
     <main>
-      
-
-
 
       <div class="app-grid">
         
@@ -684,8 +719,9 @@
       <h2>Contact &amp; Support</h2>
       <div class="contact-card">
         <p>Have questions, suggestions, or need assistance with any of our applications?</p>
-        <p style="margin-top: 10px;">
-          <strong>Direct Support:</strong> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=thegeniuscoder100@gmail.com" target="_blank" rel="noopener noreferrer">thegeniuscoder100@gmail.com</a>
+        <p style="margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span><strong>Direct Support:</strong> <a href="mailto:thegeniuscoder100@gmail.com">thegeniuscoder100@gmail.com</a></span>
+          <button type="button" id="copy-email-btn" class="nav-btn" style="cursor: pointer; font-family: inherit; padding: 4px 10px; font-size: 0.82rem;">Copy Email</button>
         </p>
       </div>
 
@@ -697,6 +733,20 @@
     </footer>
 
   </div>
+
+  <script>
+    (function () {
+      const copyBtn = document.getElementById('copy-email-btn');
+      if (copyBtn && navigator.clipboard) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText('thegeniuscoder100@gmail.com').then(() => {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 1800);
+          });
+        });
+      }
+    })();
+  </script>
 
 </body>
 </html>

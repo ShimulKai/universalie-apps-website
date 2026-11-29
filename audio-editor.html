@@ -317,6 +317,23 @@
       margin-bottom: 0;
     }
 
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .summary-pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--primary-bg);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
     /* Footer */
     footer {
       margin-top: 48px;
@@ -325,6 +342,32 @@
       color: var(--text-muted);
       font-size: 0.85rem;
       text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 14px 44px;
+      }
+
+      header {
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+      }
+
+      .tab-bar {
+        margin-bottom: 24px;
+      }
+
+      code {
+        white-space: normal;
+        word-break: break-word;
+      }
+
+      th:first-child, td:first-child {
+        white-space: normal;
+        width: auto;
+        min-width: 140px;
+      }
     }
   </style>
 </head>
@@ -364,15 +407,22 @@
 
     <!-- Navigation Tabs -->
     <div class="tab-bar" role="tablist">
-      <button class="tab-btn active" id="btn-privacy" onclick="showTab('privacy')">Privacy Policy</button>
-      <button class="tab-btn" id="btn-terms" onclick="showTab('terms')">Terms of Service</button>
+      <button class="tab-btn active" id="btn-privacy" role="tab" aria-selected="true" onclick="showTab('privacy', true)">Privacy Policy</button>
+      <button class="tab-btn" id="btn-terms" role="tab" aria-selected="false" onclick="showTab('terms', true)">Terms of Service</button>
     </div>
 
     <!-- ========================================== -->
     <!-- PRIVACY POLICY                             -->
     <!-- ========================================== -->
     <div id="pane-privacy" class="tab-pane active">
-      
+
+      <div class="summary-strip">
+        <span class="summary-pill">No Account Required</span>
+        <span class="summary-pill">Zero Ads &amp; Analytics</span>
+        <span class="summary-pill">100% On-Device Processing</span>
+        <span class="summary-pill">No Internet Permission</span>
+      </div>
+
       <h2>1. Overview &amp; Privacy Commitment</h2>
       <p>
         <strong>Audio Editor: Cut, Mix &amp; EQ</strong> (<code>com.universalieapps.audioeditor</code>) is an offline, standalone audio editing, mastering, and media conversion workstation published by <strong>Universalie Apps</strong>. The application is built with a strict <strong>zero-data-collection</strong> philosophy:
@@ -547,22 +597,24 @@
   </div>
 
   <script>
-    function showTab(tabId) {
-      document.getElementById('btn-privacy').classList.toggle('active', tabId === 'privacy');
-      document.getElementById('btn-terms').classList.toggle('active', tabId === 'terms');
-      document.getElementById('pane-privacy').classList.toggle('active', tabId === 'privacy');
-      document.getElementById('pane-terms').classList.toggle('active', tabId === 'terms');
+    function showTab(tabId, updateHash) {
+      const isPrivacy = tabId !== 'terms';
+      document.getElementById('btn-privacy').classList.toggle('active', isPrivacy);
+      document.getElementById('btn-terms').classList.toggle('active', !isPrivacy);
+      document.getElementById('btn-privacy').setAttribute('aria-selected', String(isPrivacy));
+      document.getElementById('btn-terms').setAttribute('aria-selected', String(!isPrivacy));
+      document.getElementById('pane-privacy').classList.toggle('active', isPrivacy);
+      document.getElementById('pane-terms').classList.toggle('active', !isPrivacy);
+      if (updateHash && history.replaceState) {
+        history.replaceState(null, '', '#' + (isPrivacy ? 'privacy' : 'terms'));
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // Hash handling
     window.addEventListener('DOMContentLoaded', () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash === 'terms') {
-        showTab('terms');
-      } else {
-        showTab('privacy');
-      }
+      showTab(hash === 'terms' ? 'terms' : 'privacy', false);
     });
   </script>
 </body>
