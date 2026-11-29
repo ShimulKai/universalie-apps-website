@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawPulse — Privacy Policy &amp; Terms of Service</title>
+  <meta name="description" content="Privacy Policy and Terms of Service for PawPulse: Pet Health Tracker." />
+  <link rel="icon" type="image/png" href="assets/universalieappsicon.png" />
+  <link rel="apple-touch-icon" href="assets/universalieappsicon.png" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #555555;
+      --border: #e2e2e2;
+      --surface: #f9f9f9;
+      --primary: #2d5a49;
+      --primary-bg: #edf4f0;
+      --link: #1d6a4c;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141414;
+        --text: #e6e6e6;
+        --text-muted: #9e9e9e;
+        --border: #2c2c2c;
+        --surface: #1e1e1e;
+        --primary: #78a895;
+        --primary-bg: #1c2b24;
+        --link: #8bc2ab;
+      }
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+      padding: 32px 16px 60px;
+    }
+
+    .container {
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      min-width: 0;
+    }
+
+    p, li, a, h1, h2 {
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    /* Top Navigation */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px 7px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      user-select: none;
+    }
+
+    .back-link .back-arrow {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    .back-link:hover {
+      background-color: var(--primary-bg);
+      border-color: var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .back-link:hover .back-arrow {
+      transform: translateX(-3px);
+      color: var(--primary);
+    }
+
+    .back-link:active {
+      transform: scale(0.98);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text) !important;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--primary-bg);
+      border-color: var(--primary);
+      color: var(--primary) !important;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: clamp(1.35rem, 4.5vw, 2rem);
+      line-height: 1.22;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .app-meta {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background-color: var(--surface);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary-bg);
+      color: var(--primary);
+      border-color: var(--border);
+    }
+
+    /* Content Area */
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 28px 0 12px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h2:first-of-type {
+      margin-top: 0;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    ul, ol {
+      margin-bottom: 16px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    strong {
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background-color: var(--surface);
+      padding: 3px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+
+    /* Table */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 16px 0 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 0.9rem;
+      background-color: var(--bg);
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    th {
+      background-color: var(--surface);
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child {
+      white-space: nowrap;
+      width: 220px;
+      min-width: 200px;
+    }
+
+    td code {
+      display: inline-block;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* Info Box */
+    .info-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin: 18px 0;
+      font-size: 0.93rem;
+    }
+
+    .info-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 14px 44px;
+      }
+
+      header {
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+      }
+
+      .tab-bar {
+        margin-bottom: 24px;
+      }
+
+      code {
+        white-space: normal;
+        word-break: break-word;
+      }
+
+      th:first-child, td:first-child {
+        white-space: normal;
+        width: auto;
+        min-width: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Top Navigation -->
+    <div class="top-nav">
+      <a href="index.html" class="back-link" title="Return to Home">
+        <svg class="back-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span>Home</span>
+      </a>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=thegeniuscoder100@gmail.com" target="_blank" rel="noopener noreferrer" class="nav-btn" title="Contact Us">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+          <rect width="20" height="16" x="2" y="4" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        <span>Contact</span>
+      </a>
+    </div>
+
+    <!-- Header -->
+    <header>
+      <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 8px;">
+        <img src="assets/pawpulse-icon.png" alt="PawPulse Icon" style="width: 52px; height: 52px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.06);" />
+        <div>
+          <h1 style="margin-bottom: 2px;">PawPulse: Pet Health Tracker</h1>
+          <div class="app-meta">
+            Effective Date: <strong>November 29, 2026</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" id="btn-privacy" onclick="showTab('privacy')">Privacy Policy</button>
+      <button class="tab-btn" id="btn-terms" onclick="showTab('terms')">Terms of Service</button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PRIVACY POLICY                             -->
+    <!-- ========================================== -->
+    <div id="pane-privacy" class="tab-pane active">
+
+      <h2>1. Overview</h2>
+      <p>
+        <strong>PawPulse: Pet Health Tracker</strong> (<code>com.universalieapps.pawpulse</code>) is an offline-first pet health, vaccination, medication, and veterinary care logbook published by <strong>Universalie Apps</strong>. Your privacy is central to how the app works:
+      </p>
+      <ul>
+        <li><strong>No External Tracking:</strong> We do not run behavioral tracking servers, cross-app trackers, or sell your pet health records or personal data.</li>
+        <li><strong>Zero Advertising SDKs:</strong> The app contains no third-party ad networks, ad personalization signals, or Advertising ID collection.</li>
+        <li><strong>Local-First Storage:</strong> All pet profiles, immunization registries, medication schedules, weight trends, symptoms, vet visits, and daily care logs live directly on your device by default.</li>
+      </ul>
+
+      <h2>2. Data Stored Locally on Your Device</h2>
+      <ul>
+        <li><strong>Pet Profiles &amp; Health Records:</strong> Pet names, species, breeds, birthdates, microchip IDs, insurance policy notes, allergies, primary vet contacts, vaccination dates and lot numbers, medication dosages and remaining supply, weight and WSAVA Body Condition Scores, symptom vitals, veterinary visit expenses, and daily care logs are stored privately in the app's sandboxed internal storage directory on your device.</li>
+        <li><strong>App Preferences:</strong> Theme mode, measurement units (kg/lb, &deg;C/&deg;F), currency symbol, App Lock state, and cloud backup preferences are stored locally in the same sandboxed storage.</li>
+        <li><strong>Manual Exports:</strong> User-initiated JSON backups and Emergency &amp; Vet Pass clinical summaries are generated locally on-device and placed on your clipboard only when you tap Export JSON or Copy Summary.</li>
+      </ul>
+
+      <h2>3. Device Permissions &amp; Security</h2>
+      <p>PawPulse requests only the minimal capabilities needed for user-initiated features:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Permission / Capability</th>
+              <th>Purpose</th>
+              <th>Data Handling</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>INTERNET</code></td>
+              <td>Optional Google Sign-In and Firebase Cloud Vault backup &amp; restore.</td>
+              <td>Used only when you sign in with Google and trigger a manual or automatic cloud backup or restore.</td>
+            </tr>
+            <tr>
+              <td><code>USE_BIOMETRIC</code> / Keyguard</td>
+              <td>Optional Fingerprint, Face, or Device PIN App Lock.</td>
+              <td>Handled entirely by Android's hardware-backed <code>BiometricPrompt</code>. PawPulse never accesses or stores raw fingerprint, face, or PIN data.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Optional Google Sign-In &amp; Firebase Cloud Backup</h2>
+      <p>
+        You can use PawPulse completely offline without an account. If you choose to sign in with Google under <strong>Settings &rarr; Account &amp; Backup</strong>, the app uses <strong>Google Firebase Authentication</strong> and <strong>Cloud Firestore</strong> to store your private backup snapshots:
+      </p>
+      <ul>
+        <li><strong>Account Information Used:</strong> When you sign in, Firebase receives your Google Account unique user ID (<code>uid</code>), email address, display name, and profile photo URL solely to display your signed-in profile and isolate your backup vault.</li>
+        <li><strong>Private Per-User Vault:</strong> Cloud backups are stored under your dedicated user path (<code>users/{uid}/snapshots</code> and <code>users/{uid}/blobs</code>) and protected by strict Firebase Security Rules so only your authenticated account can read, write, or delete your backups.</li>
+        <li><strong>Content-Hashed Deduplication:</strong> Before uploading, PawPulse computes a local SHA-256 hash of your backup payload to skip duplicate uploads when nothing has changed and shares identical payloads cleanly across up to 10 unique snapshots.</li>
+        <li><strong>Encrypted Transit:</strong> All communication with Google and Firebase servers uses encrypted HTTPS/TLS connections.</li>
+      </ul>
+
+      <h2>5. Data Deletion and Retention</h2>
+      <ul>
+        <li><strong>In-App Deletion:</strong> You can delete individual pets, vaccines, medications, weight entries, symptoms, vet visits, or care logs directly inside the app at any time.</li>
+        <li><strong>Delete Cloud Data &amp; Disconnect:</strong> Tapping <strong>Delete Data &amp; Disconnect</strong> in <strong>Settings &rarr; Account &amp; Backup</strong> permanently deletes all of your backup snapshots and payloads from Firebase Cloud Firestore and disconnects your Google account from PawPulse.</li>
+        <li><strong>Uninstalling:</strong> Uninstalling the application permanently removes all locally stored pet profiles, health records, and settings from your device.</li>
+      </ul>
+
+      <h2>6. Children's Privacy</h2>
+      <p>
+        PawPulse is not directed to children under the age of 13, and we do not knowingly collect personal information from children.
+      </p>
+
+      <h2>7. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated Effective Date.
+      </p>
+
+      <h2>8. Contact Information</h2>
+      <p>
+        If you have questions regarding this Privacy Policy or your data, please contact:
+      </p>
+      <div class="info-box">
+        <p><strong>Email:</strong> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=thegeniuscoder100@gmail.com" target="_blank" rel="noopener noreferrer">thegeniuscoder100@gmail.com</a></p>
+      </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TERMS OF SERVICE                           -->
+    <!-- ========================================== -->
+    <div id="pane-terms" class="tab-pane">
+
+      <h2>1. Agreement to Terms</h2>
+      <p>
+        By downloading, installing, or using <strong>PawPulse: Pet Health Tracker</strong>, provided by <strong>Universalie Apps</strong> ("we", "us", or "our"), you agree to be bound by these Terms of Service. If you do not agree with these terms, please do not use the application.
+      </p>
+
+      <h2>2. License</h2>
+      <p>
+        We grant you a personal, non-exclusive, non-transferable, revocable license to use PawPulse on your Android devices for personal, non-commercial pet health tracking and care organization in accordance with these Terms.
+      </p>
+
+      <h2>3. Veterinary &amp; Medical Disclaimer</h2>
+      <div class="info-box">
+        <p>
+          <strong>Informational Aid Only:</strong> Wellness scores, vaccine reminders, medication schedules, Body Condition Scores, and Emergency &amp; Vet Pass summaries provided by PawPulse are personal record-keeping tools only and do not constitute veterinary medical advice, diagnosis, or treatment. Always consult a licensed veterinarian regarding your pet's health, medications, or urgent symptoms.
+        </p>
+      </div>
+
+      <h2>4. User Data and Ownership</h2>
+      <ul>
+        <li><strong>Your Ownership:</strong> You retain full ownership of all pet profiles, health records, and backup files you create in the app.</li>
+        <li><strong>Backups:</strong> You are responsible for maintaining backups of your data via JSON export or optional Firebase Cloud Backup.</li>
+      </ul>
+
+      <h2>5. Acceptable Use</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Use the application for any unlawful purpose or in violation of applicable laws.</li>
+        <li>Attempt to decompile, reverse engineer, or disrupt the operation of the application or its cloud backup service.</li>
+      </ul>
+
+      <h2>6. Third-Party Services</h2>
+      <p>
+        Optional cloud backup features integrate with Google Sign-In and Firebase (Google LLC). Your use of Google services is governed by Google's Terms of Service and Privacy Policy. We are not responsible for third-party network outages or service availability.
+      </p>
+
+      <h2>7. Disclaimer of Warranties</h2>
+      <div class="info-box">
+        <p>
+          THE APPLICATION IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. WE DO NOT GUARANTEE THAT THE APP WILL BE UNINTERRUPTED OR ERROR-FREE.
+        </p>
+      </div>
+
+      <h2>8. Limitation of Liability</h2>
+      <p>
+        TO THE MAXIMUM EXTENT PERMITTED BY LAW, UNIVERSALIE APPS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF DATA OR INJURY ARISING FROM THE USE OF THE APPLICATION.
+      </p>
+
+      <h2>9. Termination</h2>
+      <p>
+        You may terminate this agreement at any time by deleting your cloud data (if any) and uninstalling the application from your devices.
+      </p>
+
+      <h2>10. Contact Information</h2>
+      <p>
+        For any questions regarding these Terms of Service, please contact:
+      </p>
+      <div class="info-box">
+        <p><strong>Email:</strong> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=thegeniuscoder100@gmail.com" target="_blank" rel="noopener noreferrer">thegeniuscoder100@gmail.com</a></p>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      &copy; 2026 Universalie Apps. All rights reserved.
+    </footer>
+
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      document.getElementById('btn-privacy').classList.toggle('active', tabId === 'privacy');
+      document.getElementById('btn-terms').classList.toggle('active', tabId === 'terms');
+      document.getElementById('pane-privacy').classList.toggle('active', tabId === 'privacy');
+      document.getElementById('pane-terms').classList.toggle('active', tabId === 'terms');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Hash handling
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'terms') {
+        showTab('terms');
+      } else {
+        showTab('privacy');
+      }
+    });
+  </script>
+</body>
+</html>
