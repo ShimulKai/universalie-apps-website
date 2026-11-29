@@ -149,7 +149,8 @@
     }
 
     h1 {
-      font-size: 2rem;
+      font-size: clamp(1.35rem, 4.5vw, 2rem);
+      line-height: 1.22;
       font-weight: 700;
       margin-bottom: 6px;
       color: var(--text);
@@ -374,7 +375,7 @@
       
       <h2>1. Overview</h2>
       <p>
-        <strong>Lifevents</strong> (published by <strong>Universalie Apps</strong>) is an unlimited event countdown, milestone tracker, and home screen widget application for Android. Your privacy and data sovereignty are fundamental to our architecture:
+        <strong>Lifevents</strong> (<code>com.universalieapps.lifevents</code>, published by <strong>Universalie Apps</strong>) is an unlimited event countdown, milestone tracker, and home screen widget application for Android. Your privacy and data sovereignty are fundamental to our architecture:
       </p>
       <ul>
         <li><strong>Offline-First Core:</strong> You can create unlimited countdowns, custom recurrence rules, alarms, notes, and widgets completely offline without ever creating an account.</li>

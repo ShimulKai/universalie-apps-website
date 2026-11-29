@@ -157,7 +157,8 @@
     }
 
     h1 {
-      font-size: 2rem;
+      font-size: clamp(1.35rem, 4.5vw, 2rem);
+      line-height: 1.22;
       font-weight: 700;
       margin-bottom: 6px;
       color: var(--text);
@@ -382,7 +383,7 @@
       
       <h2>1. Overview</h2>
       <p>
-        <strong>Chroma Notes</strong> is an offline-first, rich markdown note-taking application published by <strong>Universalie Apps</strong>. Your privacy is paramount:
+        <strong>Chroma Notes</strong> (<code>com.universalieapps.chromanotes</code>) is an offline-first, rich markdown note-taking application published by <strong>Universalie Apps</strong>. Your privacy is paramount:
       </p>
       <ul>
         <li><strong>No External Tracking:</strong> We do not operate tracking servers or collect your personal note contents.</li>

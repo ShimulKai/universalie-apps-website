@@ -149,7 +149,8 @@
     }
 
     h1 {
-      font-size: 2rem;
+      font-size: clamp(1.35rem, 4.5vw, 2rem);
+      line-height: 1.22;
       font-weight: 700;
       margin-bottom: 6px;
       color: var(--text);
@@ -374,7 +375,7 @@
       
       <h2>1. Overview &amp; Privacy Commitment</h2>
       <p>
-        <strong>Image Converter</strong> is an offline, standalone image transformation, cropping, and compression tool published by <strong>Universalie Apps</strong>. The application is built with a strict <strong>zero-data-handling</strong> philosophy:
+        <strong>Image Converter</strong> (<code>com.universalieapps.imageconverter</code>) is an offline, standalone image transformation, cropping, and compression tool published by <strong>Universalie Apps</strong>. The application is built with a strict <strong>zero-data-handling</strong> philosophy:
       </p>
       <ul>
         <li><strong>No Internet Permission:</strong> The application does not declare or request the <code>android.permission.INTERNET</code> permission. It has zero technical capability to connect to the internet, make network calls, or transmit any data.</li>
