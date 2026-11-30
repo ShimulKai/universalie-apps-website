@@ -463,9 +463,9 @@
           </thead>
           <tbody>
             <tr>
-              <td><code>READ_MEDIA_AUDIO</code><br /><code>READ_MEDIA_VIDEO</code><br /><code>READ_MEDIA_IMAGES</code></td>
-              <td>Importing user-selected audio tracks, extracting audio from videos, and loading optional cover art on Android 13+.</td>
-              <td>Used strictly on-device when you select media for editing or visualizer video creation. Files are never uploaded or shared externally without your action.</td>
+              <td><code>READ_MEDIA_AUDIO</code></td>
+              <td>Importing user-selected audio tracks on Android 13+.</td>
+              <td>Used strictly on-device when you select audio for editing. Files are never uploaded or shared externally without your action.</td>
             </tr>
             <tr>
               <td><code>READ_EXTERNAL_STORAGE</code><br /><code>WRITE_EXTERNAL_STORAGE</code></td>
@@ -474,8 +474,8 @@
             </tr>
             <tr>
               <td><code>Storage Access Framework / MediaStore</code></td>
-              <td>Opening files via the system document picker and saving exports to <code>Music/SonicPulse</code>.</td>
-              <td>Standard privacy-preserving Android APIs. Exports remain entirely under your local control.</td>
+              <td>Opening user-selected audio, video, or cover art via the Android system picker and saving exports to <code>Music/SonicPulse</code>.</td>
+              <td>Standard privacy-preserving Android system picker. Grants access solely to the specific files you choose.</td>
             </tr>
             <tr>
               <td><code>FileProvider</code></td>
