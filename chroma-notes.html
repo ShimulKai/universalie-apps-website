@@ -400,6 +400,7 @@
     <div class="tab-bar" role="tablist">
       <button class="tab-btn active" id="btn-privacy" onclick="showTab('privacy')">Privacy Policy</button>
       <button class="tab-btn" id="btn-terms" onclick="showTab('terms')">Terms of Service</button>
+      <button class="tab-btn" id="btn-features" onclick="showTab('features')">Features</button>
     </div>
 
     <!-- ========================================== -->
@@ -419,7 +420,7 @@
 
       <h2>2. Data Stored Locally on Your Device</h2>
       <ul>
-        <li><strong>Notes &amp; Markdown Content:</strong> Titles, rich text formatting, checklist items, categories, tags, custom typography styling, and timestamps are stored in a private local SQLite database (<code>chroma_notes_db</code>) on your device.</li>
+        <li><strong>Notes &amp; Markdown Content:</strong> Titles, rich text formatting, interactive tables, checklist items, note-to-note links, categories, tags, in-note color &amp; gradient themes, custom typography styling, version history snapshots, and timestamps are stored in a private local SQLite database (<code>chroma_notes_db</code>) on your device.</li>
         <li><strong>Media Attachments:</strong> High-resolution photos, images, and videos attached to notes remain stored in the app's sandboxed local storage directory.</li>
         <li><strong>Voice Recordings:</strong> Audio recorded with the built-in voice notes tool is saved exclusively to your local device storage.</li>
         <li><strong>Local Audio Attachments:</strong> Audio files selected from device storage for note attachment remain on your device for local playback.</li>
@@ -490,7 +491,7 @@
 
       <h2>4. Optional Google Drive™ Cloud Backup</h2>
       <p>
-        Chroma Notes includes an optional backup feature allowing you to save encrypted backup archives (notes, categories, reminders, and media attachments) directly to your personal Google Drive account.
+        Chroma Notes includes an optional backup feature allowing you to save backup archives (notes, categories, reminders, in-note themes, and media attachments) directly to your personal Google Drive account, with automatic backup scheduling, media deduplication to avoid re-uploading unchanged files, and selective note-by-note restore.
       </p>
       <ul>
         <li><strong>Restricted App Data Scope:</strong> The app requests only the <code>drive.appdata</code> scope, which grants access solely to its own hidden backup file inside your personal Google Drive.</li>
@@ -599,6 +600,42 @@
 
     </div>
 
+    <!-- ========================================== -->
+    <!-- FEATURES                                   -->
+    <!-- ========================================== -->
+    <div id="pane-features" class="tab-pane">
+
+      <h2>In-Note Themes &amp; Typography</h2>
+      <ul>
+        <li><strong>In-Note Color &amp; Gradient Themes:</strong> Style each note individually with curated solid and gradient background palettes, adjustable color intensity, and light/dark adaptive readability.</li>
+        <li><strong>Custom Typography:</strong> Customize font family, font size, line spacing, and letter spacing per note or globally.</li>
+        <li><strong>Clean Light &amp; Dark Modes:</strong> Switch between Device, Light, and Dark appearance modes seamlessly.</li>
+      </ul>
+
+      <h2>Rich Markdown &amp; Smart Editor</h2>
+      <ul>
+        <li><strong>Live Markdown Formatting:</strong> Write with headings, bold, italic, underline, strikethrough, highlights, blockquotes, dividers, inline code, and fenced code blocks.</li>
+        <li><strong>Interactive Tables &amp; Checklists:</strong> Create and edit structured tables with a visual grid editor and manage tappable checklists with smart list continuation.</li>
+        <li><strong>Note-to-Note Linking &amp; Find/Replace:</strong> Link related notes together, search and replace across your note content, and copy clean plain text anytime with <strong>Copy (no markdown)</strong>.</li>
+        <li><strong>Version History (Note Timeline):</strong> Browse on-device revision snapshots and restore earlier versions of any note.</li>
+      </ul>
+
+      <h2>Voice Memos, Media &amp; Widgets</h2>
+      <ul>
+        <li><strong>Voice Notes &amp; Audio Attachments:</strong> Record voice memos directly inside notes or attach local audio files with background media playback controls.</li>
+        <li><strong>Photos &amp; Videos:</strong> Attach images and videos with an integrated media viewer and drag-and-drop reordering.</li>
+        <li><strong>Home Screen Widgets:</strong> Pin <strong>Single Note</strong> sticky widgets or <strong>Quick Actions</strong> widgets with customizable global and per-widget font sizes.</li>
+      </ul>
+
+      <h2>Reminders, Security &amp; Backups</h2>
+      <ul>
+        <li><strong>Reminders &amp; Full-Screen Alarms:</strong> Schedule exact-time notifications or full-screen alarms for important notes.</li>
+        <li><strong>Biometric &amp; App Lock:</strong> Protect individual notes or the entire app with fingerprint, face unlock, or device credentials, plus automatic 30-day Trash recovery.</li>
+        <li><strong>Google Drive™ Sync &amp; Local Exports:</strong> Back up to your private Google Drive app folder with media deduplication, scheduled auto-backups, and selective restore, or export locally as <code>.zip</code>, <code>.json</code>, PDF, Markdown, or plain text.</li>
+      </ul>
+
+    </div>
+
     <!-- Footer -->
     <footer>
       &copy; 2026 Universalie Apps. All rights reserved.
@@ -610,8 +647,10 @@
     function showTab(tabId) {
       document.getElementById('btn-privacy').classList.toggle('active', tabId === 'privacy');
       document.getElementById('btn-terms').classList.toggle('active', tabId === 'terms');
+      document.getElementById('btn-features').classList.toggle('active', tabId === 'features');
       document.getElementById('pane-privacy').classList.toggle('active', tabId === 'privacy');
       document.getElementById('pane-terms').classList.toggle('active', tabId === 'terms');
+      document.getElementById('pane-features').classList.toggle('active', tabId === 'features');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -620,6 +659,8 @@
       const hash = window.location.hash.replace('#', '');
       if (hash === 'terms') {
         showTab('terms');
+      } else if (hash === 'features') {
+        showTab('features');
       } else {
         showTab('privacy');
       }
