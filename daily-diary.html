@@ -382,7 +382,7 @@
         <div>
           <h1 style="margin-bottom: 2px;">Daily Diary</h1>
           <div class="app-meta">
-            Effective Date: <strong>November 17, 2026</strong>
+            Effective Date: <strong>December 20, 2026</strong>
           </div>
         </div>
       </div>
@@ -401,81 +401,81 @@
       
       <h2>1. Overview</h2>
       <p>
-        <strong>Daily Diary</strong> (package <code>com.universalieapps.dailydiary</code>) is an offline-first personal journaling and diary application published by <strong>Universalie Apps</strong>. Your thoughts and memories belong solely to you:
+        <strong>Daily Diary</strong> (<code>com.universalieapps.dailydiary</code>) is a personal journaling app made by <strong>Universalie Apps</strong>. Your writing, photos, and recordings stay on your phone and belong to you.
       </p>
       <ul>
-        <li><strong>No External Tracking or Analytics:</strong> We do not operate tracking servers, nor do we integrate third-party analytics or crash-telemetry SDKs.</li>
-        <li><strong>Zero Advertising SDKs:</strong> The app contains no ad networks, ad trackers, or advertising ID collection.</li>
-        <li><strong>Local-First Storage:</strong> All journal entries, mood logs, custom moods, tags, photos, videos, voice recordings, and file attachments are stored directly on your device.</li>
+        <li><strong>No ads:</strong> There are no ad networks, ad trackers, or advertising IDs in the app.</li>
+        <li><strong>No analytics or tracking:</strong> We do not run tracking servers or collect usage or crash reports.</li>
+        <li><strong>Stored on your phone:</strong> Everything you create in Daily Diary is saved directly on your device unless you choose to back it up to your own Google Drive.</li>
       </ul>
 
-      <h2>2. Data Stored Locally on Your Device</h2>
+      <h2>2. What Stays on Your Device</h2>
       <ul>
-        <li><strong>Journal Entries &amp; Moods:</strong> Titles, formatted diary text, timestamps, location labels, tags, favorite/pin states, and custom mood definitions are stored locally in the app's private storage directory (<code>journal_entries.json</code> and <code>custom_moods.json</code>).</li>
-        <li><strong>Media Attachments:</strong> Photos, videos, audio clips, and document files you attach to entries remain stored locally on your device.</li>
-        <li><strong>Voice Recordings:</strong> Audio recorded with the in-app voice recorder is saved exclusively to your device's local storage.</li>
-        <li><strong>Home Screen Widgets &amp; App Lock:</strong> Android home screen widgets (Quick Actions, Notes Feed, and Sticky Note) read strictly from your local journal storage. App Lock uses Android's hardware-backed biometric/device authentication without ever accessing or storing raw biometric data.</li>
-        <li><strong>Local Backups &amp; Exports:</strong> User-initiated <code>.zip</code> vault snapshots (entries and media) and <code>.json</code> backups are generated locally on-device and shared only when you explicitly choose to export or share them.</li>
+        <li><strong>Entries &amp; moods:</strong> Titles, formatted text, dates, locations, tags, pins, favorites, and custom moods are saved privately in the app's storage (<code>journal_entries.json</code> and <code>custom_moods.json</code>).</li>
+        <li><strong>Photos, videos &amp; files:</strong> Any media or documents you attach are kept in the app's private storage on your device.</li>
+        <li><strong>Voice recordings:</strong> Audio recorded inside an entry is saved only to your device.</li>
+        <li><strong>Widgets &amp; App Lock:</strong> Home screen widgets read directly from your local entries. When App Lock is turned on, it uses Android's built-in lock screen or biometrics (the app never sees or saves your fingerprint or PIN) and hides the app preview in your recent apps switcher.</li>
+        <li><strong>Local exports:</strong> Full <code>.zip</code> backups (entries and media) and <code>.json</code> backups are created on your phone and only leave your device when you choose to share or save them.</li>
       </ul>
 
-      <h2>3. Device Permissions</h2>
-      <p>Daily Diary requests only the permissions needed for features you choose to use:</p>
+      <h2>3. Permissions</h2>
+      <p>Daily Diary only asks for permissions needed by features you use:</p>
       <div class="table-wrapper">
         <table>
           <thead>
             <tr>
               <th>Permission</th>
-              <th>Purpose</th>
-              <th>Data Handling</th>
+              <th>Why it's used</th>
+              <th>How data is handled</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><code>RECORD_AUDIO</code></td>
-              <td>Record voice notes directly inside the journal entry composer.</td>
-              <td>Saved locally as audio files on your device. Never streamed or uploaded to developer servers.</td>
+              <td>Record voice notes inside your entries.</td>
+              <td>Saved on your device only. Never sent to us.</td>
             </tr>
             <tr>
               <td><code>ACTION_GET_CONTENT</code><br><small style="color: var(--text-muted);">(Android System Picker)</small></td>
-              <td>Browse and attach photos, videos, audio files, or documents to diary entries and import local backups.</td>
-              <td>Uses Android's privacy-preserving system file/media picker—grants access only to the specific files you select, without broad storage permissions.</td>
+              <td>Pick photos, videos, audio, or files to attach, or import a local backup.</td>
+              <td>Uses Android's built-in picker so the app only accesses the exact files you choose—no broad storage access needed.</td>
             </tr>
             <tr>
               <td><code>INTERNET</code><br><code>ACCESS_NETWORK_STATE</code></td>
-              <td>Optional Google Sign-In and Google Drive™ cloud backup &amp; restore.</td>
-              <td>Used exclusively when you sign in with Google to sync or restore your private Drive backup. The app operates 100% offline otherwise.</td>
+              <td>Optional Google Sign-In and Google Drive™ backup and restore.</td>
+              <td>Only used when you sign in to back up or restore your diary. Otherwise the app works completely offline.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>4. Optional Google Drive™ Cloud Backup</h2>
+      <h2>4. Optional Google Drive™ Backup</h2>
       <p>
-        Daily Diary includes an optional cloud backup feature allowing you to back up and restore your journal entries and vault archives using your personal Google Drive™ account.
+        If you want a backup of your diary in the cloud, you can optionally connect your personal Google Drive™ account.
       </p>
       <ul>
-        <li><strong>Restricted App Data Scope:</strong> The app requests only the <code>https://www.googleapis.com/auth/drive.appdata</code> scope, granting access solely to its own hidden application folder (<code>daily_diary_backup.json</code> and <code>daily_diary_vault.zip</code>) in your Google Drive.</li>
-        <li><strong>No Access to Other Drive Files:</strong> Daily Diary cannot see, read, modify, or delete any of your other personal Google Drive files or folders.</li>
-        <li><strong>Account Info Displayed Locally:</strong> When signed in, your Google display name, email address, and profile photo are displayed locally in the Account &amp; Backup screen so you know which account is connected.</li>
-        <li><strong>Google API Policy Compliance:</strong> Daily Diary's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
-        <li><strong>Direct Encrypted Transfer:</strong> Backup and restore requests communicate directly between your device and Google's servers over encrypted HTTPS.</li>
+        <li><strong>Private app folder only:</strong> The app asks only for the <code>https://www.googleapis.com/auth/drive.appdata</code> permission, which gives it access to its own hidden folder in your Drive (storing up to 20 of your most recent backups).</li>
+        <li><strong>No access to your other files:</strong> Daily Diary cannot see, read, edit, or delete any of your other Google Drive files or folders.</li>
+        <li><strong>Account info on your device:</strong> When signed in, your Google name, email address, and profile photo are shown inside the Account &amp; Backup screen so you know which account is connected. The photo is cached locally so it doesn't have to reload every time you open that screen.</li>
+        <li><strong>Direct encrypted connection:</strong> Backups go straight between your phone and Google's servers over HTTPS. We never see your backups.</li>
+        <li><strong>Google API policy:</strong> Daily Diary's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
       </ul>
 
-      <h2>5. Data Deletion and Disconnection</h2>
+      <h2>5. Deleting Your Data</h2>
       <ul>
-        <li><strong>In-App Delete &amp; Disconnect:</strong> Inside <strong>Settings → Account &amp; Backup → Account &amp; Data Removal</strong>, you can permanently delete all cloud backups stored in Google Drive's <code>appDataFolder</code>, revoke/sever Google account access to this app, and optionally delete all local journal entries on your device.</li>
-        <li><strong>Google Account Security Settings:</strong> You can also revoke Daily Diary's access at any time from your Google Account third-party connections settings.</li>
-        <li><strong>Uninstalling:</strong> Uninstalling the application permanently removes all locally stored entries, custom moods, and app data from your device.</li>
+        <li><strong>In the app:</strong> Go to <strong>Settings → Account &amp; Backup → Account &amp; Data Removal</strong> to delete your Google Drive backups, disconnect your Google account, and optionally clear all local entries and media on your phone.</li>
+        <li><strong>In your Google Account:</strong> You can remove Daily Diary's access anytime in your Google Account's third-party app connections.</li>
+        <li><strong>Uninstalling:</strong> Uninstalling Daily Diary permanently removes all locally saved entries, moods, media, and settings from your phone.</li>
       </ul>
 
       <h2>6. Children's Privacy</h2>
       <p>
-        Daily Diary does not knowingly collect personal information from children under the age of 13. All journal data remains on the user's personal device or in their own personal Google Drive <code>appDataFolder</code> if they choose to enable backup.
+        Daily Diary does not knowingly collect personal information from children under 13. All diary data stays on the user's device, or in their own Google Drive app folder if they turn on backup.
       </p>
 
-      <h2>7. Contact Information</h2>
+      <h2>7. Contact</h2>
       <p>
-        If you have questions regarding this Privacy Policy, please contact:
+        Questions about this policy? Send us an email anytime:
       </p>
       <div class="info-box">
         <p><strong>Email:</strong> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=thegeniuscoder100@gmail.com" target="_blank" rel="noopener noreferrer">thegeniuscoder100@gmail.com</a></p>
@@ -488,60 +488,60 @@
     <!-- ========================================== -->
     <div id="pane-terms" class="tab-pane">
       
-      <h2>1. Agreement to Terms</h2>
+      <h2>1. Using Daily Diary</h2>
       <p>
-        By downloading, installing, or using <strong>Daily Diary</strong>, provided by <strong>Universalie Apps</strong> ("we", "us", or "our"), you agree to be bound by these Terms of Service. If you do not agree with these terms, please do not use the application.
+        By downloading or using <strong>Daily Diary</strong> by <strong>Universalie Apps</strong> ("we", "us", "our"), you agree to these terms. If you don't agree with them, please don't use the app.
       </p>
 
       <h2>2. License</h2>
       <p>
-        We grant you a personal, non-exclusive, non-transferable, revocable license to use Daily Diary on your Android devices for personal, non-commercial journaling and diary purposes in accordance with these Terms.
+        We give you a personal, non-exclusive, non-transferable, revocable license to use Daily Diary on your Android devices for personal journaling.
       </p>
 
-      <h2>3. User Content and Ownership</h2>
+      <h2>3. Your Content</h2>
       <ul>
-        <li><strong>Your Ownership:</strong> You retain complete ownership and intellectual property rights to all journal entries, moods, tags, photos, videos, voice recordings, and files created or stored in the app.</li>
-        <li><strong>No Ownership Claim:</strong> We claim no intellectual property rights over your content.</li>
-        <li><strong>Backups:</strong> You are solely responsible for maintaining backups of your journal data.</li>
+        <li><strong>It's yours:</strong> You keep full ownership of everything you write, record, or attach in Daily Diary.</li>
+        <li><strong>No claim by us:</strong> We claim no rights over your entries, moods, tags, photos, videos, recordings, or files.</li>
+        <li><strong>Keep backups:</strong> You're responsible for keeping backups of anything important to you.</li>
       </ul>
 
       <h2>4. Acceptable Use</h2>
-      <p>You agree not to:</p>
+      <p>Please don't:</p>
       <ul>
-        <li>Use the application for any unlawful purpose or in violation of applicable laws.</li>
-        <li>Attempt to decompile, reverse engineer, or disrupt the operation of the application.</li>
+        <li>Use the app for anything illegal.</li>
+        <li>Try to reverse engineer, tamper with, or disrupt the app.</li>
       </ul>
 
-      <h2>5. Third-Party Services</h2>
+      <h2>5. Google Drive™ &amp; Third-Party Services</h2>
       <p>
-        Optional cloud backup features integrate with Google Drive™. Your use of Google services is governed by Google's Terms of Service and Privacy Policy. We are not responsible for third-party network outages or Google service availability.
+        If you use Google Drive backup, your use of Google Drive is also covered by Google's own Terms of Service and Privacy Policy. We aren't responsible for Google outages or network issues.
       </p>
 
       <h2>6. Disclaimer of Warranties</h2>
       <div class="info-box">
         <p>
-          THE APPLICATION IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. WE DO NOT GUARANTEE THAT THE APP WILL BE UNINTERRUPTED OR ERROR-FREE.
+          THE APP IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. WE DON'T GUARANTEE THE APP WILL ALWAYS BE UNINTERRUPTED OR ERROR-FREE.
         </p>
       </div>
 
       <h2>7. Limitation of Liability</h2>
       <p>
-        TO THE MAXIMUM EXTENT PERMITTED BY LAW, UNIVERSALIE APPS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF DATA OR DEVICE MALFUNCTION ARISING FROM THE USE OF THE APPLICATION.
+        TO THE MAXIMUM EXTENT PERMITTED BY LAW, UNIVERSALIE APPS IS NOT LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF DATA OR DEVICE ISSUES, RESULTING FROM USING THE APP.
       </p>
 
-      <h2>8. Termination</h2>
+      <h2>8. Stopping Use</h2>
       <p>
-        You may terminate this agreement at any time by disconnecting your account, deleting your data, and uninstalling the application from your devices.
+        You can stop using Daily Diary anytime by disconnecting your account, deleting your backups or local data if you wish, and uninstalling the app.
       </p>
 
       <h2>9. Governing Law</h2>
       <p>
-        These Terms shall be governed by and construed in accordance with applicable laws, without regard to conflict of law principles.
+        These terms are governed by applicable laws, without regard to conflict of law rules.
       </p>
 
-      <h2>10. Contact Information</h2>
+      <h2>10. Contact</h2>
       <p>
-        For any questions regarding these Terms of Service, please contact:
+        Questions about these terms? Reach out anytime:
       </p>
       <div class="info-box">
         <p><strong>Email:</strong> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=thegeniuscoder100@gmail.com" target="_blank" rel="noopener noreferrer">thegeniuscoder100@gmail.com</a></p>
