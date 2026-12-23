@@ -382,7 +382,7 @@
         <div>
           <h1 style="margin-bottom: 2px;">AB Looper: Play &amp; Practice</h1>
           <div class="app-meta">
-            Effective Date: <strong>November 28, 2026</strong>
+            Effective Date: <strong>December 23, 2026</strong>
           </div>
         </div>
       </div>
@@ -404,36 +404,40 @@
         <strong>AB Looper: Play &amp; Practice</strong> (<code>com.universalieapps.ablooper</code>) is a precision A–B video and audio looper designed for choreography, dance, athletics, music, and motor skill drills, developed and published by <strong>Universalie Apps</strong>.
       </p>
       <p>
-        We believe that your practice sessions, training footage, and personal recordings belong exclusively to you. Your privacy is protected by default through uncompromising architecture:
+        We believe that your practice sessions, training footage, and personal recordings belong exclusively to you. AB Looper is built so that we never receive them:
       </p>
       <ul>
-        <li><strong>100% On-Device Processing:</strong> All video decoding, 0.1s timeline inspection, zoom inspection, mirror flipping, audio pitch-locked time stretching, and countdown metronome generation execute strictly on your device hardware.</li>
-        <li><strong>Zero Data Collection &amp; Zero Remote Servers:</strong> We do not operate remote servers, user accounts, cloud databases, or tracking telemetry. We never collect your name, email, device identifier, IP address, or location.</li>
+        <li><strong>100% On-Device Processing:</strong> Playback, looping, speed changes, mirroring, grids, and the count-in sound all run on your phone or tablet.</li>
+        <li><strong>Zero Data Collection &amp; Zero Remote Servers:</strong> We do not operate remote servers, user accounts, cloud databases, or tracking. We never collect your name, email, device identifier, IP address, or location. From version 1.0.4, the app does not even have permission to connect to the internet.</li>
         <li><strong>Zero Advertising SDKs:</strong> The application contains no advertisements, no banner networks, and no Advertising ID (<code>AD_ID</code>) access.</li>
-        <li><strong>Zero Cloud Uploads:</strong> Media loaded into AB Looper never leaves your phone or tablet.</li>
+        <li><strong>Zero Media Uploads:</strong> AB Looper never uploads the videos or audio you open.</li>
       </ul>
 
       <h2>2. Data Stored Locally on Your Device</h2>
       <p>
-        All preferences, practice loops, and configuration states are saved locally in private app sandbox storage (<code>SharedPreferences</code>) and are never transmitted:
+        AB Looper keeps the following in its own private storage on your device. None of it is sent to us:
       </p>
       <ul>
-        <li><strong>A–B Loop Presets:</strong> Custom timestamps (Pin A and Pin B), loop durations, playback speed settings, rep counts, and custom names you choose to save for future drill recall.</li>
-        <li><strong>Practice &amp; Looper Settings:</strong> Your configured last playback speed, count-in duration (Off, 3s, 5s), metronome sound style (Digital, Woodblock, Click), rest pause between loops (0s–5s), auto-speed drill stepping, and Bluetooth audio latency sync offset.</li>
-        <li><strong>Video Inspection Preferences:</strong> Screen wake lock preference, default horizontal mirror flip mode, micro-scrub resolution (0.1s, 0.05s, 0.033s), alignment grid style (Rule of Thirds, Crosshairs, Grid + Horizon) and grid opacity.</li>
-        <li><strong>Gesture &amp; Hardware Preferences:</strong> Hardware volume button stepping mode and double-tap canvas behavior.</li>
-        <li><strong>Recently Loaded Media Path:</strong> The local file URI/path of the last active file if you have enabled the "Auto-Restore Last Media" feature.</li>
+        <li><strong>Saved Drills:</strong> The name you give each drill, its A and B points, speed, mirror and count-in choices, and the name, length, and location of the file it belongs to.</li>
+        <li><strong>Recent Files:</strong> The names and locations of up to 10 files you opened most recently, and which one was open last, so you can return to them.</li>
+        <li><strong>Settings:</strong> Your choices for theme, count-in, beep and its sound, rest between loops, speed trainer, last playback speed, step size, alignment grid, screen wake, volume keys, and double-tap.</li>
+        <li><strong>Copies of Some Files:</strong> AB Looper normally plays your original file without copying it. If another app only gives temporary access to a file, for example when you share it to AB Looper, a private copy is kept so you can open it again. At most five copies are kept, and older ones are removed automatically.</li>
       </ul>
+      <div class="info-box">
+        <p>
+          <strong>Android Backup:</strong> If you have turned on backup in your device's own settings, Android may include your AB Looper settings, drills, and recent file names in the backup it saves to your Google account. This is done by Android under Google's privacy policy. We cannot see it, and your videos and audio are not part of it. You can turn it off in your device's backup settings.
+        </p>
+      </div>
 
       <h2>3. Device Permissions &amp; Prominent Disclosure</h2>
       <p>
-        AB Looper requests only the minimum Android permissions strictly required to provide local video playback, audio synthesis, and hands-free drill practice:
+        AB Looper does not ask for any permission that needs your approval. This is how it reaches the device features it uses:
       </p>
       <div class="table-wrapper">
         <table>
           <thead>
             <tr>
-              <th>Permission</th>
+              <th>Feature</th>
               <th>Purpose</th>
               <th>Data Handling</th>
             </tr>
@@ -442,22 +446,27 @@
             <tr>
               <td><strong>System File Picker</strong><br><small style="color: var(--text-muted);">(No storage permissions required)</small></td>
               <td>Enables you to browse and select local video or audio files from your device using Android's built-in picker.</td>
-              <td>Accessed strictly on-demand when you tap to select media. No broad storage or media library permissions are requested, and files remain 100% local.</td>
+              <td>AB Looper can only open the files you pick. It cannot see the rest of your media library. It remembers access to files you picked so your drills and recent files can reopen them.</td>
             </tr>
             <tr>
-              <td><code>VIBRATE</code></td>
-              <td>Provides subtle tactile micro-scrubbing feedback when dragging or nudging timeline pins and speed controls.</td>
-              <td>Controlled strictly in real-time by the local haptic actuator. No sensory or device data is recorded.</td>
+              <td><strong>Open With and Share</strong><br><small style="color: var(--text-muted);">(No permission required)</small></td>
+              <td>Lets you send a video or audio file to AB Looper from your gallery or file manager.</td>
+              <td>Only the file you send is received. It stays on your device.</td>
             </tr>
             <tr>
-              <td><code>WAKE_LOCK</code> / <code>FLAG_KEEP_SCREEN_ON</code></td>
-              <td>Prevents your phone or tablet screen from dimming or sleeping while practicing drills hands-free.</td>
-              <td>Applied only to the active practice activity window while you are practicing. Releases automatically when exiting.</td>
+              <td><strong>Keep Screen Awake</strong><br><small style="color: var(--text-muted);">(No permission required)</small></td>
+              <td>Stops the screen from turning off while you practice. You can turn this off in Settings.</td>
+              <td>Applies only while AB Looper is on screen. Nothing is recorded.</td>
             </tr>
             <tr>
-              <td><code>INTERNET</code></td>
-              <td>Allows optional external taps (e.g. tapping "Rate on Google Play" or sending an email bug report).</td>
-              <td>The core application functionality does not use network connections and operates 100% offline.</td>
+              <td><strong>Touch Feedback</strong><br><small style="color: var(--text-muted);">(No permission required)</small></td>
+              <td>Gives a light tap as you move along the timeline, following your device's own touch feedback setting.</td>
+              <td>Nothing is recorded.</td>
+            </tr>
+            <tr>
+              <td><strong>Internet</strong><br><small style="color: var(--text-muted);">(Not requested from version 1.0.4)</small></td>
+              <td>AB Looper works fully offline. "Rate on Google Play", "Share with Friends", and "Privacy Policy" open another app, such as Google Play or your browser.</td>
+              <td>Those apps follow their own privacy policies. AB Looper sends them only the link or message you chose to open or share.</td>
             </tr>
           </tbody>
         </table>
@@ -474,13 +483,14 @@
         Your practice footage may contain personal, proprietary, or sensitive training routines (such as dance routines, martial arts katas, gymnastics choreography, golf swings, or musical performances).
       </p>
       <p>
-        We guarantee that <strong>AB Looper does not transmit, upload, back up, or stream your videos or audio to any server</strong>. Every frame is decoded, scaled, mirrored, and displayed directly within your device's graphic memory (OpenGL/Vulkan texture buffers).
+        We guarantee that <strong>AB Looper does not transmit, upload, back up, or stream your videos or audio to any server</strong>. Your original files are never changed or deleted by the app.
       </p>
 
       <h2>5. Data Retention and Deletion</h2>
       <ul>
-        <li><strong>In-App Clear Storage:</strong> You can purge your saved loop presets and clear recently opened media paths at any time from <strong>Settings &gt; Presets &amp; Storage &gt; Clear Media History &amp; Presets</strong>.</li>
-        <li><strong>Uninstalling the App:</strong> Uninstalling AB Looper permanently and irreversibly erases all local application data, loop presets, and user settings from your device.</li>
+        <li><strong>Remove Single Items:</strong> You can delete any drill from the drills list, and remove any file from the recent files list on the home screen.</li>
+        <li><strong>Clear Everything:</strong> <strong>Settings &gt; Storage &gt; Clear Drills &amp; Recent Files</strong> erases all drills, the recent files list, and any copies AB Looper made. Your original files are not touched.</li>
+        <li><strong>Uninstalling the App:</strong> Uninstalling AB Looper erases everything it stored on your device. If Android backup is on, a backup may remain in your Google account, where you can delete it.</li>
       </ul>
 
       <h2>6. Children's Privacy</h2>
@@ -545,17 +555,31 @@
         TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, UNIVERSALIE APPS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF DATA, DEVICE DAMAGE, PHYSICAL INJURY SUSTAINED DURING PHYSICAL PRACTICE, OR INTERRUPTION OF DRILL SESSIONS ARISING OUT OF OR IN CONNECTION WITH THE USE OF THE APPLICATION.
       </p>
 
-      <h2>7. Termination</h2>
+      <h2>7. Supported Files and Your Data</h2>
+      <ul>
+        <li><strong>Supported Files:</strong> AB Looper uses the media player built into your device, so the video and audio formats it can open depend on your device and Android version. We do not promise that every file will play.</li>
+        <li><strong>Your Drills:</strong> Drills are stored on your device and we hold no copy, so we cannot restore them if they are deleted. A drill also needs its original file. If that file is moved or deleted, the drill may no longer open it.</li>
+      </ul>
+
+      <h2>8. Safe Practice</h2>
+      <p>
+        AB Looper is a practice tool, not a coach, teacher, or medical adviser. Warm up, practice in a safe space, keep the volume at a comfortable level, and stop if you feel pain. You are responsible for deciding which activities are safe for you.
+      </p>
+
+      <h2>9. Changes and Termination</h2>
+      <p>
+        We may update the application or these Terms. Updated Terms will be posted on this page with a new "Effective Date", and continuing to use AB Looper after that means you accept them.
+      </p>
       <p>
         These Terms remain effective until terminated by either you or Universalie Apps. You may terminate these Terms at any time by uninstalling the application and deleting all associated files.
       </p>
 
-      <h2>8. Governing Law</h2>
+      <h2>10. Governing Law</h2>
       <p>
         These Terms of Service and any disputes related thereto shall be governed by and construed in accordance with applicable laws, without regard to conflict of law principles.
       </p>
 
-      <h2>9. Contact Information</h2>
+      <h2>11. Contact Information</h2>
       <p>
         For questions or legal notices regarding these Terms of Service, please reach out to:
       </p>
