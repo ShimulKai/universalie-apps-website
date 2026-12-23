@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Quotes — Privacy Policy &amp; Terms of Service</title>
+  <title>My Quotes - Privacy Policy &amp; Terms of Service</title>
   <meta name="description" content="Privacy Policy and Terms of Service for My Quotes." />
   <link rel="icon" type="image/png" href="assets/universalieappsicon.png" />
   <link rel="apple-touch-icon" href="assets/universalieappsicon.png" />
@@ -382,7 +382,7 @@
         <div>
           <h1 style="margin-bottom: 2px;">My Quotes</h1>
           <div class="app-meta">
-            Effective Date: <strong>November 29, 2026</strong> &middot; Package: <code>com.universalieapps.myquotes</code>
+            Effective Date: <strong>December 24, 2026</strong> &middot; Package: <code>com.universalieapps.myquotes</code>
           </div>
         </div>
       </div>
@@ -412,8 +412,9 @@
       <h2>2. Data Stored Locally on Your Device</h2>
       <ul>
         <li><strong>Quotes &amp; Tags:</strong> Quotes you create or edit, favorite selections, custom tags, and creation timestamps are stored locally in private app storage (<code>SharedPreferences</code>).</li>
-        <li><strong>Appearance &amp; Widget Preferences:</strong> Your selected app theme, accent color, widget style (Auto, Paper, Ink, Sepia, Glass), pinned quote selection, and shuffle interval are stored locally on your device.</li>
-        <li><strong>Home Screen Widgets:</strong> Native Android widgets (<strong>Shuffle Quote</strong> and <strong>Pinned Quote</strong>) read only your locally synced quote data and refresh on-device using Android <code>AppWidgetManager</code> and <code>WorkManager</code>.</li>
+        <li><strong>Appearance &amp; Widget Preferences:</strong> Your selected app theme, accent color, widget style (Auto, Paper, Ink, Sepia, Glass), widget font and text layout, single quote selection, and shuffle interval are stored locally on your device.</li>
+        <li><strong>Widget Background Photo:</strong> If you add a photo behind your widget, a cropped copy is kept in private app storage on your device. The photo is never uploaded and is not included in cloud or JSON backups.</li>
+        <li><strong>Home Screen Widgets:</strong> Native Android widgets (<strong>Shuffle Quote</strong> and <strong>Single Quote</strong>) read only your locally synced quote data and refresh on-device using Android <code>AppWidgetManager</code> and <code>WorkManager</code>.</li>
         <li><strong>Local JSON Backups:</strong> When you tap <strong>Export</strong> in <strong>Account &amp; Backup</strong>, a portable <code>.json</code> snapshot is created locally and saved only where you choose.</li>
       </ul>
 
@@ -422,8 +423,10 @@
         If you choose to enable cloud backup under <strong>Settings &rarr; Account &amp; Backup</strong>, My Quotes uses <strong>Firebase Authentication</strong> (with <strong>Google Sign-In only</strong>) and <strong>Cloud Firestore</strong> (provided by Google LLC):
       </p>
       <ul>
-        <li><strong>Authentication Data:</strong> Signing in with Google provides your Firebase user ID (<code>uid</code>), display name, email address, and profile photo URL. We use this solely to display your signed-in account inside the app and isolate your private cloud backup path.</li>
-        <li><strong>Backed-Up App Data:</strong> When you back up to Firebase, your quotes, custom tags, widget settings, and theme/accent preferences are stored in your private Cloud Firestore document (<code>/users/{uid}/backups/latest</code>).</li>
+        <li><strong>Authentication Data:</strong> Signing in with Google provides your Firebase user ID (<code>uid</code>), display name, email address, and profile photo URL. We use this solely to display your signed-in account inside the app and isolate your private cloud backup path. A copy of your profile photo is kept on your device so the account screen loads quickly.</li>
+        <li><strong>Backed-Up App Data:</strong> When you back up to Firebase, your quotes, favorites, custom tags, widget settings, and app display preferences are stored in your private Cloud Firestore document (<code>/users/{uid}/backups/latest</code>). Each new backup replaces the previous one.</li>
+        <li><strong>Automatic Backup:</strong> While you are signed in, My Quotes backs up automatically every week by default. You can change how often it runs, limit it to Wi-Fi, or turn it off in <strong>Account &amp; Backup</strong>.</li>
+        <li><strong>Restoring:</strong> When you sign in, My Quotes checks whether your account has a cloud backup that is not on your device yet. If it does, the backup is downloaded and you choose whether to merge it, replace your library with it, or skip it.</li>
         <li><strong>No Email/Password Accounts:</strong> My Quotes does not offer or store separate email/password credentials.</li>
         <li><strong>Encrypted &amp; Scoped Access:</strong> All data is transmitted over encrypted HTTPS and protected by Firestore Security Rules so only your authenticated Google account can read, write, or delete your backup.</li>
         <li><strong>No Selling or Marketing Use:</strong> We never sell, rent, or share your personal information or quote library with third parties for advertising or marketing.</li>
@@ -443,11 +446,11 @@
             <tr>
               <td><code>INTERNET</code><br><code>ACCESS_NETWORK_STATE</code></td>
               <td>Optional Google Sign-In, Firebase Cloud Backup/Restore, and opening external review or policy links.</td>
-              <td>Used only when you initiate cloud sign-in, backup, restore, or external links. Never used for ads or background tracking.</td>
+              <td>Used when you sign in, back up, restore, or open external links, for automatic backup while you are signed in, and to check Google Play for app updates. Never used for ads or tracking.</td>
             </tr>
             <tr>
               <td>System File Picker (SAF)</td>
-              <td>Exporting and importing local <code>.json</code> backup files.</td>
+              <td>Exporting and importing local <code>.json</code> backup files, and choosing a widget background photo.</td>
               <td>Accesses only the specific file you select via the Android system file picker.</td>
             </tr>
           </tbody>
@@ -503,7 +506,7 @@
       <h2>3. User Content and Ownership</h2>
       <ul>
         <li><strong>Your Ownership:</strong> You retain full ownership and intellectual property rights to all custom quotes, notes, and tags you create or import in the app.</li>
-        <li><strong>Built-In Quotes:</strong> Default quotes included with the app are provided for personal inspiration and use.</li>
+        <li><strong>Built-In Quotes:</strong> Default quotes included with the app are provided for personal inspiration and use. We credit authors as accurately as we can, but the origin of some quotes is uncertain.</li>
         <li><strong>Backups:</strong> You are responsible for maintaining backups of your quote library using the local JSON export or optional Firebase Cloud Backup features.</li>
       </ul>
 

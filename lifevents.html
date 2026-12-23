@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lifevents — Privacy Policy &amp; Terms of Service</title>
+  <title>Lifevents: Privacy Policy &amp; Terms of Service</title>
   <meta name="description" content="Privacy Policy and Terms of Service for Lifevents: Unlimited Countdown." />
   <link rel="icon" type="image/png" href="assets/Lifevents-icon.png" />
   <link rel="apple-touch-icon" href="assets/Lifevents-icon.png" />
@@ -216,6 +216,12 @@
       margin-top: 0;
     }
 
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 18px 0 8px;
+    }
+
     p {
       margin-bottom: 14px;
       color: var(--text);
@@ -401,21 +407,36 @@
       
       <h2>1. Overview</h2>
       <p>
-        <strong>Lifevents</strong> (<code>com.universalieapps.lifevents</code>, published by <strong>Universalie Apps</strong>) is an unlimited event countdown, milestone tracker, and home screen widget application for Android. Your privacy and data sovereignty are fundamental to our architecture:
+        <strong>Lifevents</strong> (<code>com.universalieapps.lifevents</code>, published by <strong>Universalie Apps</strong>) is an unlimited event countdown, milestone tracker, and home screen widget application for Android. In short:
       </p>
       <ul>
         <li><strong>Offline-First Core:</strong> You can create unlimited countdowns, custom recurrence rules, alarms, notes, and widgets completely offline without ever creating an account.</li>
         <li><strong>Zero Advertising SDKs:</strong> Lifevents contains no ad networks, tracking beacons, behavioral profiling, or advertising trackers.</li>
-        <li><strong>Optional Cloud Backup:</strong> Cloud synchronization via Google Sign-In is strictly optional. If enabled, your data is stored in your private Google Cloud Firestore partition, protected by strict user-level authorization rules.</li>
+        <li><strong>Optional Cloud Backup:</strong> Cloud synchronization via Google Sign-In is strictly optional. If enabled, your data is stored in your private Google Cloud Firestore partition, which only your signed-in account can access.</li>
       </ul>
 
       <h2>2. Data Collection and Usage</h2>
+      <h3>Kept on your phone</h3>
       <ul>
-        <li><strong>Countdown &amp; Milestone Details:</strong> Event titles, target dates, custom recurrence configurations, display unit settings, milestone notes, and alarms are stored in a private, sandboxed SQLite database (<code>events.db</code>) on your device.</li>
-        <li><strong>Google Account Information (Optional):</strong> When you choose to sign in with Google to enable cloud backup, your public Google profile name, email address, and unique user identifier (UID) are processed through Google Play Services / Firebase Authentication solely to establish your private cloud storage partition. We never sell or share this information.</li>
-        <li><strong>Cloud Backup Data (Optional):</strong> When cloud sync is active, your countdown events are transmitted via encrypted HTTPS and stored securely in Google Cloud Firestore under <code>users/{userId}/events/</code>. Only you can read, modify, or delete this data.</li>
-        <li><strong>Local JSON Export:</strong> You can export and import complete countdown backups to local files via Android's Storage Access Framework (SAF) without internet connectivity.</li>
+        <li><strong>Your events:</strong> Titles, dates, notes, categories and tags, repeat settings, reminders and display settings are stored in the app's private storage on your device.</li>
+        <li><strong>Your photos:</strong> Photos you add to events are copied into the app's private storage. They leave your phone only if you use cloud backup, export a backup file, share a countdown image, or copy your phone's data to a new phone.</li>
+        <li><strong>Calendar events (optional):</strong> If you choose to import from your calendar, the app reads event titles, dates, repeat rules and descriptions on your device so you can pick which ones to add. Only the events you pick are saved. They then become normal Lifevents events, so they are included in cloud backup if you have turned it on.</li>
+        <li><strong>Backup files:</strong> You can export your active and archived events, including notes and photos, to a file you choose. The file is not encrypted, so keep it somewhere safe. Events in Trash are not included.</li>
       </ul>
+      <h3>Stored in the cloud, only if you sign in with Google</h3>
+      <ul>
+        <li><strong>Account details:</strong> Google Sign-In gives us your name, email address, profile picture link and a unique user ID, handled by Firebase Authentication. We store your email address with your backup, and keep a copy of your profile picture on your phone to show in the app. We use these only to run your backup.</li>
+        <li><strong>Event data:</strong> Your events, including titles, dates, notes, tags, reminders and any descriptions imported from your calendar, are sent over an encrypted connection and stored in Google Cloud Firestore. We also store the time of your last backup and how many events it holds.</li>
+        <li><strong>Event photos:</strong> If an event has a photo, a reduced-size copy is stored in the same private cloud area. Only the photos you add to events are uploaded, never the rest of your gallery. The copy is replaced or removed when you change or remove the photo, or permanently delete the event, at the next successful backup.</li>
+        <li><strong>Trash and deletions:</strong> An event you move to Trash may stay in your cloud backup, marked as trashed. When you delete it permanently, the next successful backup removes its details from the cloud. A small marker with only a random ID and the time of deletion is kept, so your other phones know it was deleted. These markers are erased when you delete your account.</li>
+      </ul>
+      <h3>Android's own backup</h3>
+      <p>
+        If backup is turned on in your phone's settings, Android may save a copy of the app's events and settings to your own Google account. This is run by Google, not by us, and you can turn it off in your phone's settings. Photos are not part of this Android backup.
+      </p>
+      <p>
+        We do not sell your information. We share it only with Google, which provides the sign-in, cloud storage and app update services described here.
+      </p>
 
       <h2>3. Device Permissions</h2>
       <p>The application requests only permissions essential to its core countdown, alert, and widget features:</p>
@@ -431,8 +452,18 @@
           <tbody>
             <tr>
               <td><code>SCHEDULE_EXACT_ALARM</code> &amp; <code>USE_EXACT_ALARM</code></td>
-              <td>Triggers punctual alerts and alarms at the exact second a countdown reaches zero or hits a scheduled milestone.</td>
+              <td>Triggers punctual alerts and alarms at the time you set. Android battery settings can sometimes delay them.</td>
               <td>Handled locally by Android AlarmManager. Never shared or uploaded.</td>
+            </tr>
+            <tr>
+              <td><code>READ_CALENDAR</code></td>
+              <td>Optional. Lets you import events from your phone's calendar. Asked for only when you choose to import.</td>
+              <td>Read on your device. Only the events you pick are saved, and they are backed up only if you turn on cloud backup.</td>
+            </tr>
+            <tr>
+              <td><code>USE_FULL_SCREEN_INTENT</code></td>
+              <td>Shows the alarm screen with a Dismiss button when your phone is locked.</td>
+              <td>Handled on-device.</td>
             </tr>
             <tr>
               <td><code>POST_NOTIFICATIONS</code></td>
@@ -441,7 +472,7 @@
             </tr>
             <tr>
               <td><code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> &amp; <code>FOREGROUND_SERVICE</code></td>
-              <td>Provides reliable audio playback when a full-screen alarm rings until dismissed.</td>
+              <td>Provides reliable audio playback while an alarm rings. It stops when you dismiss it, or after 5 minutes.</td>
               <td>Plays local ringtone or notification sounds entirely on-device.</td>
             </tr>
             <tr>
@@ -452,7 +483,7 @@
             <tr>
               <td><code>USE_BIOMETRIC</code></td>
               <td>Optional fingerprint, face, or device PIN lock to secure your countdown events.</td>
-              <td>Processed exclusively by the Android BiometricPrompt hardware security module. The app never accesses or stores biometric data.</td>
+              <td>Handled by Android. The app only learns whether the check succeeded and never sees or stores your biometric data or PIN.</td>
             </tr>
             <tr>
               <td><code>VIBRATE</code> &amp; <code>WAKE_LOCK</code></td>
@@ -460,9 +491,9 @@
               <td>Executed strictly on-device.</td>
             </tr>
             <tr>
-              <td><code>INTERNET</code></td>
-              <td>Powers optional Google Sign-In and secure Cloud Firestore event synchronization.</td>
-              <td>All data transfers communicate directly with Google's Firebase servers over encrypted HTTPS (TLS 1.3).</td>
+              <td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td>
+              <td>Used for optional Google Sign-In and cloud backup, for your profile picture, for the "Wi-Fi only" backup setting, and for checking Google Play for app updates.</td>
+              <td>Connections go to Google's services and are encrypted (HTTPS).</td>
             </tr>
           </tbody>
         </table>
@@ -475,13 +506,23 @@
         <li><strong>No Third-Party Access:</strong> We do not provide access to your countdown data to any third-party advertisers, brokers, or external analytics vendors.</li>
       </ul>
 
-      <h2 id="delete-account">5. User Rights &amp; Complete Data Deletion</h2>
-      <p>You retain full control over your data at all times:</p>
+      <h2 id="delete-account">5. Deleting Your Account and Data</h2>
+      <h3>In the app</h3>
+      <ol>
+        <li>Open <strong>Settings &gt; Account &amp; Backup</strong>.</li>
+        <li>Tap <strong>Delete Account &amp; Cloud Data</strong> and confirm. You may be asked to choose your Google account again.</li>
+      </ol>
+      <p>
+        This deletes your cloud events and photos, the stored email address and backup details, and your Lifevents sign-in account. It needs an internet connection. If something goes wrong, the app tells you and you can try again. Events on your phone are kept.
+      </p>
+      <h3>Without the app</h3>
+      <p>
+        Email <a href="mailto:thegeniuscoder100@gmail.com?subject=Delete%20my%20Lifevents%20account">thegeniuscoder100@gmail.com</a> from the Google address you signed in with, using the subject "Delete my Lifevents account". We will delete the same data within 30 days and reply when it is done.
+      </p>
+      <h3>On your phone</h3>
       <ul>
-        <li><strong>In-App Cloud Account Deletion:</strong> You can permanently wipe all your cloud-synced countdown data and sever all Google connections directly inside the app by going to <strong>Settings &gt; Account &amp; Backup &gt; Delete Account &amp; Cloud Backups</strong>. This permanently purges your Firestore documents and deletes your user record.</li>
-        <li><strong>Account Deletion by Email:</strong> If you no longer have the app, or prefer to contact us, email <a href="mailto:thegeniuscoder100@gmail.com?subject=Delete%20my%20Lifevents%20account">thegeniuscoder100@gmail.com</a> from the Google address you signed in with and ask us to delete your Lifevents account. Within 30 days, we will delete your account and all the information stored with it in our cloud database (Firebase), including your events and email address, and reply when it is done.</li>
-        <li><strong>Trash Retention:</strong> Deleted countdowns reside in the in-app Trash and are permanently purged after 30 days or immediately upon selecting "Empty Trash".</li>
-        <li><strong>Local Data Removal:</strong> Uninstalling the app immediately deletes all local database records, cached images, and preferences from your device.</li>
+        <li><strong>Trash:</strong> Deleted events stay in Trash for 30 days. After that they are removed the next time you open the app. You can also empty Trash at any time.</li>
+        <li><strong>Uninstalling:</strong> This removes the app's events, photos and settings from your phone. It does not delete your cloud backup, an Android backup, or backup files you exported.</li>
       </ul>
 
       <h2>6. Children's Privacy</h2>
@@ -519,7 +560,7 @@
       <ul>
         <li><strong>Ownership:</strong> You retain complete intellectual property rights and full ownership over all event titles, notes, photos, and configurations you create or store within Lifevents.</li>
         <li><strong>No Content Claims:</strong> Universalie Apps claims no ownership or proprietary interest in your content.</li>
-        <li><strong>Responsibility:</strong> You are responsible for maintaining backups of your critical milestone information using either the built-in JSON export or optional Google Cloud sync.</li>
+        <li><strong>Responsibility:</strong> You are responsible for keeping backups of important events, using a backup file or optional cloud backup. Cloud backup keeps a reduced-size copy of photos, so keep your originals.</li>
       </ul>
 
       <h2>4. Acceptable Use</h2>
@@ -552,12 +593,7 @@
         You may terminate this agreement at any time by uninstalling the Application and deleting any associated cloud backups. We reserve the right to modify or discontinue the Application or optional cloud services with reasonable notice.
       </p>
 
-      <h2>9. Governing Law</h2>
-      <p>
-        These Terms shall be governed by and construed in accordance with applicable laws, without regard to conflict of law provisions.
-      </p>
-
-      <h2>10. Contact Us</h2>
+      <h2>9. Contact Us</h2>
       <p>
         For inquiries regarding these Terms of Service, please reach out to:
       </p>
@@ -591,6 +627,7 @@
         showTab('terms');
       } else {
         showTab('privacy');
+        if (hash === 'delete-account') document.getElementById(hash).scrollIntoView();
       }
     });
   </script>
