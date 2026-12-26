@@ -390,7 +390,7 @@
         <div>
           <h1 style="margin-bottom: 2px;">Chroma Notes</h1>
           <div class="app-meta">
-            Effective Date: <strong>October 30, 2026</strong>
+            Effective Date: <strong>December 26, 2026</strong>
           </div>
         </div>
       </div>
@@ -460,9 +460,14 @@
               <td>Operates exclusively on-device for uninterrupted playback when the app is minimized or the screen is off. Never streams or uploads data.</td>
             </tr>
             <tr>
-              <td><code>SCHEDULE_EXACT_ALARM</code></td>
-              <td>Ensures timed reminders and alarms trigger precisely on schedule.</td>
-              <td>Scheduled locally with the Android AlarmManager.</td>
+              <td><code>SCHEDULE_EXACT_ALARM</code><br><code>USE_FULL_SCREEN_INTENT</code><br><code>RECEIVE_BOOT_COMPLETED</code><br><code>VIBRATE</code></td>
+              <td>Ensures timed reminders and full-screen lock-screen alarms trigger precisely on schedule, vibrate as configured, and automatically reschedule after device restarts.</td>
+              <td>Scheduled and handled locally with the Android AlarmManager and notification system.</td>
+            </tr>
+            <tr>
+              <td><code>WRITE_EXTERNAL_STORAGE</code><br><small style="color: var(--text-muted);">(Android 8–9 only)</small></td>
+              <td>Saves user-requested PDF, Markdown, plain text, and ZIP exports to your device's Downloads folder on older Android versions.</td>
+              <td>Used strictly when you export a note to Downloads; not requested on Android 10+.</td>
             </tr>
             <tr>
               <td><code>USE_BIOMETRIC</code></td>
@@ -470,9 +475,9 @@
               <td>Handled entirely by Android hardware security Keystore/BiometricPrompt. The app never accesses or stores fingerprint/face biometric raw data.</td>
             </tr>
             <tr>
-              <td><code>INTERNET</code></td>
-              <td>Optional Google Drive cloud backup &amp; stability reporting.</td>
-              <td>Used solely for user-initiated Google Drive backups and anonymous crash diagnostics.</td>
+              <td><code>INTERNET</code><br><code>ACCESS_NETWORK_STATE</code></td>
+              <td>Optional Google Drive cloud backup (including Wi-Fi-only checks), Google Play In-App Updates/Reviews, and anonymous stability reporting.</td>
+              <td>Used solely for user-enabled Google Drive backups, Play Store update/review checks, and anonymous crash diagnostics.</td>
             </tr>
           </tbody>
         </table>
@@ -494,7 +499,8 @@
         Chroma Notes includes an optional backup feature allowing you to save backup archives (notes, categories, reminders, in-note themes, and media attachments) directly to your personal Google Drive account, with automatic backup scheduling, media deduplication to avoid re-uploading unchanged files, and selective note-by-note restore.
       </p>
       <ul>
-        <li><strong>Restricted App Data Scope:</strong> The app requests only the <code>drive.appdata</code> scope, which grants access solely to its own hidden backup file inside your personal Google Drive.</li>
+        <li><strong>Restricted App Data Scope:</strong> The app requests only the <code>drive.appdata</code> scope, which grants access solely to its own hidden app data folder (versioned backup snapshots and deduplicated media files) inside your personal Google Drive.</li>
+        <li><strong>Google Account Profile:</strong> Your Google account name, email address, and profile photo are used solely to display your connected account inside the Backup screen (with the avatar cached locally on-device) and are never shared with third parties.</li>
         <li><strong>No Access to Other Files:</strong> The app cannot read, view, modify, or delete any of your other personal Google Drive documents or files.</li>
         <li><strong>Google API Policy Compliance:</strong> Chroma Notes' use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
         <li><strong>Direct Connection:</strong> All backup data transfers communicate directly between your device and Google's servers over secure encrypted HTTPS.</li>
@@ -510,6 +516,7 @@
         <li><strong>Advertising ID Disabled:</strong> Google Advertising ID (<code>AD_ID</code>), hardware SSAID collection, and ad personalization signals are permanently disabled in the application manifest.</li>
         <li><strong>Zero Content Collection:</strong> Neither diagnostic logs nor analytics ever collect, read, or transmit note contents, note titles, voice recordings, attachments, or personal email addresses.</li>
         <li><strong>Encrypted Transmission:</strong> All diagnostic information is transmitted securely over encrypted HTTPS connections in compliance with Google Play Developer Policies.</li>
+        <li><strong>Google Play Services:</strong> The app uses official Google Play In-App Updates and In-App Reviews APIs to notify you when a newer version is available on Google Play and to let you leave feedback.</li>
       </ul>
 
       <h2>6. Data Deletion and Retention</h2>
